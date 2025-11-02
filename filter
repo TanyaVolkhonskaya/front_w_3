@@ -1,0 +1,30 @@
+const products = [
+    { name: "Ноутбук", price: 50000, category: "электроника" },
+    { name: "Стул", price: 5000, category: "мебель" },
+    { name: "Кофеварка", price: 15000, category: "электроника" }
+];
+const filters = { maxPrice: 20000, category: "электроника" };
+const filterProducts =(products, filters= {})=>
+    {
+        const newfeatures=[];
+        if ((filters.maxPrice===undefined && filters.category===undefined)){
+            return products;
+        }
+        for (let x of products){
+            let categor=true;
+            let cost = true;
+            if (filters.category!=undefined){
+                if (x.category!=filters.category) categor=false;
+            }
+            if (filters.maxPrice!=undefined){
+                if (x.price>filters.maxPrice) cost=false;
+            }
+            if (categor && cost){
+                newfeatures.push(x)
+            }
+        
+        }
+        
+        return newfeatures;
+    }
+    console.log(filterProducts(products, filters));
